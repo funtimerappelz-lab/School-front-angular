@@ -1,7 +1,0 @@
-
-> northstar-angular@1.0.0 start
-> ng serve --host 127.0.0.1 --port 4300
-
- Port 4300 is already in use.
-Would you like to use a different port? (Y/n)[47G
-[?25h
