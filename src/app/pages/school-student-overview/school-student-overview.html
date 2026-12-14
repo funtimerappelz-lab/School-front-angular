@@ -1,0 +1,8 @@
+
+            <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> STUDENT PORTAL <span class="term-pill">Fall term · Week 14</span></div><h1>Your learning day <span class="wave">▤</span></h1><p>Your classes and attendance at a glance.</p></div></div>
+            <section class="metric-grid" aria-label="Your student summary">
+              <article schoolMetricCard class="metric-card"><div class="metric-top"><span>Attendance this term</span><span class="metric-icon green">✓</span></div><div class="metric-value"><span [countUp]="96.8" [countUpDecimals]="1" countUpSuffix="%"></span></div><div class="metric-foot"><span>On track</span><span>Keep it up</span></div></article>
+              <article schoolMetricCard class="metric-card"><div class="metric-top"><span>Classes today</span><span class="metric-icon blue">▤</span></div><div class="metric-value"><span [countUp]="3"></span></div><div class="metric-foot"><span>Next class</span><span>Mathematics · 9:00</span></div></article>
+            </section>
+            <section class="panel schedule-panel student-schedule"><div class="panel-heading"><div><div class="panel-kicker">YOUR SCHEDULE</div><h2>Today’s classes</h2></div></div><div class="schedule-list">@for (lesson of ctx.lessons(); track lesson.time) { <div lessonRow class="schedule-row" [time]="lesson.time" [tone]="lesson.tone" [subject]="lesson.subject" [room]="lesson.room" [grade]="lesson.grade" [teacher]="lesson.teacher"></div> }</div></section>
+          

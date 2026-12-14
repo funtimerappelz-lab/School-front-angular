@@ -1,0 +1,16 @@
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size
+main.js             | main          | 132.21 kB | 
+styles.css          | styles        |  90.41 kB | 
+polyfills.js        | polyfills     |  95 bytes | 
+
+                    | Initial total | 222.71 kB
+
+Application bundle generation complete. [2.920 seconds] - 2026-12-11T13:41:11.253Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  ➜  Local:   http://localhost:4300/
+  ➜  Network: http://192.168.1.12:4300/
+  ➜  press h + enter to show help

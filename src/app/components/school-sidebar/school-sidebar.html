@@ -1,0 +1,36 @@
+<aside class="sidebar">
+        <button type="button" class="brand" (click)="ctx.selectSection('overview')">
+          <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-copy"><b>Student</b><small>SCHOOL MANAGEMENT</small></span>
+        </button>
+
+        <button class="campus-picker" type="button" (click)="ctx.showToast('Campus switcher is ready for connected schools.')">
+          <span class="campus-icon">S</span><span><small>YOUR CAMPUS</small><b>Student Campus</b></span><span class="chevron">⌄</span>
+        </button>
+
+        <div class="nav-caption">ACADEMIC</div>
+        <nav class="side-nav" aria-label="School navigation">
+          @for (item of ctx.visibleSchoolMenu(); track item.id) {
+            <button type="button" class="nav-item" [class.active]="ctx.activeNavItem() === item.id" [attr.aria-current]="ctx.activeNavItem() === item.id ? 'page' : null" (click)="ctx.selectSection(item.id)">
+              <span class="nav-icon"><svg class="line-icon" aria-hidden="true"><use [attr.href]="'#icon-' + item.icon"></use></svg></span><span>{{ item.label }}</span>
+              @if (item.badge) { <span class="nav-badge">{{ item.badge }}</span> }
+            </button>
+          }
+        </nav>
+        @if (ctx.visibleCommunityMenu().length) {
+          <div class="nav-caption community-label">STUDENT LIFE</div>
+          <nav class="side-nav" aria-label="Community navigation">
+            @for (item of ctx.visibleCommunityMenu(); track item.label) {
+              <button type="button" class="nav-item" [class.active]="ctx.activeNavItem() === 'community:' + item.label" [attr.aria-current]="ctx.activeNavItem() === 'community:' + item.label ? 'page' : null" (click)="ctx.selectSection(item.id, 'community:' + item.label)">
+                <span class="nav-icon"><svg class="line-icon" aria-hidden="true"><use [attr.href]="'#icon-' + item.icon"></use></svg></span><span>{{ item.label }}</span>
+              </button>
+            }
+          </nav>
+        }
+
+        <div class="sidebar-spacer"></div>
+        <div class="help-card"><span class="help-icon">?</span><div><b>Need a hand?</b><small>Visit the help center</small></div><span class="help-arrow">↗</span></div>
+        <button class="profile" type="button" (click)="ctx.openProfile()" title="Open profile">
+          <span class="profile-avatar">{{ ctx.initials(ctx.currentUser()!.name) }}</span><span class="profile-copy"><b>{{ ctx.currentUser()!.name }}</b><small>{{ ctx.roleLabel(ctx.currentUser()!.role) }} · View profile</small></span><span class="profile-more">↗</span>
+        </button>
+      </aside>

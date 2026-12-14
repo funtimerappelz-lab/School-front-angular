@@ -1,0 +1,44 @@
+
+            <div class="welcome-row">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> THURSDAY, DECEMBER 10, 2026 <span class="term-pill">Fall term · Week 14</span></div><h1>Welcome back <span class="wave">▤</span></h1><p>Here’s what’s happening across your campus today.</p></div>
+              @if (ctx.canManageStudents()) { <button class="primary-button" type="button" (click)="ctx.openAddStudent.set(true)"><span>＋</span> Add student</button> }
+            </div>
+
+            <section class="metric-grid" aria-label="School summary">
+              <article schoolMetricCard class="metric-card"><div class="metric-top"><span>Total students</span><span class="metric-icon blue">♙</span></div><div class="metric-value"><span [countUp]="ctx.students().length"></span></div><div class="metric-foot"><span>Active demo records</span><span class="sparkline blue-spark">▂▄▃▆▄▇▅█</span></div></article>
+              <article schoolMetricCard class="metric-card"><div class="metric-top"><span>Present today</span><span class="metric-icon green">✓</span></div><div class="metric-value"><span [countUp]="ctx.attendanceCounts().present"></span> <small>/ <span [countUp]="ctx.students().length"></span></small></div><div class="metric-foot"><span class="trend up"><span [countUp]="ctx.attendanceRate()" [countUpDecimals]="1" countUpSuffix="%"></span></span><span>present or late</span><span class="sparkline green-spark">▃▄▅▄▇▆▅█</span></div></article>
+              <article schoolMetricCard class="metric-card"><div class="metric-top"><span>Teaching staff</span><span class="metric-icon violet">♧</span></div><div class="metric-value"><span [countUp]="86"></span></div><div class="metric-foot"><span class="staff-avatars"><i>AK</i><i>JL</i><i>MR</i></span><span>+12 departments</span></div></article>
+              <article schoolMetricCard class="metric-card attendance-metric"><div class="metric-top"><span>Attendance rate</span><span class="metric-icon orange">◷</span></div><div class="metric-value"><span [countUp]="ctx.attendanceRate()" [countUpDecimals]="1" countUpSuffix="%"></span></div><div class="metric-foot"><span class="trend up">Roster snapshot</span><span>daily goal <span [countUp]="92" countUpSuffix="%"></span></span><span class="mini-progress"><i></i></span></div></article>
+            </section>
+
+            <section class="overview-grid">
+              <article class="panel attendance-panel">
+                <div class="panel-heading"><div><div class="panel-kicker">CAMPUS SNAPSHOT</div><h2>Today’s attendance</h2></div><button class="subtle-button" type="button" (click)="ctx.selectSection('attendance')">View report <span>↗</span></button></div>
+                <div class="attendance-summary"><div class="attendance-donut"><div><b [countUp]="ctx.attendanceRate()" [countUpDecimals]="1" countUpSuffix="%"></b><small>PRESENT OR LATE</small></div></div><div class="attendance-legend"><div><i class="legend-dot present"></i><span>Present</span><b [countUp]="ctx.attendanceCounts().present"></b></div><div><i class="legend-dot late"></i><span>Late arrival</span><b [countUp]="ctx.attendanceCounts().late"></b></div><div><i class="legend-dot absent"></i><span>Absent</span><b [countUp]="ctx.attendanceCounts().absent"></b></div><div><i class="legend-dot pending"></i><span>Not checked in</span><b [countUp]="ctx.attendanceCounts().pending"></b></div></div></div>
+                <div class="attendance-bottom"><span><i class="live-dot"></i> Updated 8:42 AM</span><button type="button" (click)="ctx.selectSection('attendance')">Take attendance <b>→</b></button></div>
+              </article>
+
+              <article class="panel schedule-panel">
+                <div class="panel-heading"><div><div class="panel-kicker">THURSDAY, DECEMBER 10</div><h2>Today’s schedule</h2></div><button class="more-button" type="button" aria-label="Schedule options" (click)="ctx.showToast('Schedule options opened.')">···</button></div>
+                <div class="schedule-list">
+                  @for (lesson of ctx.lessons(); track lesson.time) { <div lessonRow class="schedule-row" [time]="lesson.time" [tone]="lesson.tone" [subject]="lesson.subject" [room]="lesson.room" [grade]="lesson.grade" [teacher]="lesson.teacher"></div> }
+                </div>
+                <button class="schedule-link" type="button" (click)="ctx.selectSection('timetable')">Open full timetable <span>→</span></button>
+              </article>
+            </section>
+
+            <section class="panel students-panel">
+              <div class="panel-heading students-heading"><div><div class="panel-kicker">YOUR SCHOOL COMMUNITY</div><h2>Recently enrolled students</h2></div><div class="table-actions"><label class="table-search"><span>⌕</span><input placeholder="Find a student..." (input)="ctx.search.set($any($event.target).value)"></label><button class="filter-button" type="button" (click)="ctx.showToast('Showing students from all grades.')">☷ <span>Filter</span></button><button class="subtle-button desktop-only" type="button" (click)="ctx.selectSection('students')">View all <span>↗</span></button></div></div>
+              <div class="student-table-wrap"><table class="student-table"><thead><tr><th><input type="checkbox" aria-label="Select all students"></th><th>STUDENT</th><th>GRADE</th><th>HOMEROOM</th><th>ATTENDANCE</th><th></th></tr></thead><tbody>
+                @for (student of ctx.visibleStudents(); track student.id) { <tr><td><input type="checkbox" [attr.aria-label]="'Select ' + student.name"></td><td><div class="student-name"><span class="student-avatar" [class]="student.tone">{{ ctx.initials(student.name) }}</span><span><b>{{ student.name }}</b><small>{{ student.email }}</small></span></div></td><td><span class="grade-tag">{{ student.grade }}</span></td><td>{{ student.homeroom }}</td><td><span class="attendance-tag" [class.present-tag]="student.attendance === 'Present'" [class.late-tag]="student.attendance === 'Late'" [class.absent-tag]="student.attendance === 'Absent'"><i></i>{{ student.attendance }}</span></td><td><button class="row-menu" type="button" [attr.aria-label]="'Options for ' + student.name" (click)="ctx.showToast(student.name + ' student profile opened.')">···</button></td></tr> }
+                @if (ctx.visibleStudents().length === 0) { <tr><td class="empty-row" colspan="6">No students match that search.</td></tr> }
+              </tbody></table></div>
+              <div class="table-footer"><span>Showing <b><span [countUp]="ctx.visibleStudents().length"></span></b> of <b><span [countUp]="ctx.students().length"></span></b> students</span><button class="subtle-button" type="button" (click)="ctx.selectSection('students')">View student directory <span>→</span></button></div>
+            </section>
+
+            <section class="bottom-grid">
+              <article class="panel announcement-panel"><div class="panel-heading"><div><div class="panel-kicker">KEEP EVERYONE IN THE LOOP</div><h2>Campus announcements</h2></div><button class="subtle-button" type="button" (click)="ctx.showToast('Announcement center opened.')">All updates <span>↗</span></button></div><div class="announcement"><span class="announcement-icon purple-icon">✳</span><div><small>FOR ALL FAMILIES · 2 HOURS AGO</small><b>Winter concert tickets are now available</b><p>Join us in the auditorium on December 18 for an evening of music.</p></div><span class="announcement-arrow">↗</span></div><div class="announcement"><span class="announcement-icon yellow-icon">☼</span><div><small>GRADE 8 · YESTERDAY</small><b>Science fair project proposals due Friday</b><p>Students can submit their topics through the class portal.</p></div><span class="announcement-arrow">↗</span></div></article>
+              <article class="panel calendar-panel"><div class="panel-heading"><div><div class="panel-kicker">UP NEXT</div><h2>Campus calendar</h2></div><button class="more-button" type="button" aria-label="Calendar options" (click)="ctx.selectSection('calendar')">↗</button></div>@for (event of ctx.upcomingEvents(); track event.id) { <div class="calendar-event"><span class="event-date"><b>{{ event.date.slice(8, 10) }}</b><small>{{ event.date.slice(5, 7) }}</small></span><div><b>{{ event.title }}</b><small>{{ event.startTime || 'All day' }} · {{ event.location }}</small></div><span class="event-color concert"></span></div> }</article>
+            </section>
+            <footer class="main-footer"><span>© 2026 Student</span><span>Made for better school days <i>✳</i></span><button type="button" (click)="ctx.showToast('Help center opened.')">Help & support</button></footer>
+          

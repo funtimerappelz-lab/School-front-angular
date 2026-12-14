@@ -1,0 +1,120 @@
+
+    <div class="school-app" [class.auth-mode]="!currentUser()" [class.dark-theme]="darkTheme()" [class.light-theme]="!darkTheme()" [class.sidebar-expanded]="sidebarOpen()">
+      <svg class="icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icon-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="icon-students" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 2.7-5.2 6.5-5.2s6.1 1.8 6.5 5.2M16 5.2a3.4 3.4 0 0 1 0 6.6M17 15c2.7.5 4.2 2.1 4.5 5"/></symbol>
+        <symbol id="icon-teachers" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M4 21c.4-4.3 3.1-6.5 8-6.5s7.6 2.2 8 6.5M18 3v5m-2.5-2.5h5"/></symbol>
+        <symbol id="icon-classes" viewBox="0 0 24 24"><path d="M3 5.5c3.4-1.4 6.4-.9 9 1.3v13c-2.6-2.2-5.6-2.7-9-1.3zM21 5.5c-3.4-1.4-6.4-.9-9 1.3v13c2.6-2.2 5.6-2.7 9-1.3z"/></symbol>
+        <symbol id="icon-attendance" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.2L19 7"/><circle cx="12" cy="12" r="9"/></symbol>
+        <symbol id="icon-timetable" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2.5v4M17 2.5v4M3 9h18M7 13h3m4 0h3m-10 4h3"/></symbol>
+        <symbol id="icon-fees" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></symbol>
+        <symbol id="icon-reports" viewBox="0 0 24 24"><path d="M3 20V4m0 16h18M7 16v-4m5 4V7m5 9v-6"/></symbol>
+        <symbol id="icon-message" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zM8 9h8m-8 4h6"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18m3 4h.01M8 13h.01M13 13h.01M8 17h.01M13 17h.01"/></symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 15.4A8.8 8.8 0 0 1 8.6 3.5 9 9 0 1 0 20.5 15.4z"/></symbol>
+        <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.2 8.4-8 10-4.8-1.6-8-5-8-10V6zM8.5 12l2.2 2.2 4.8-5"/></symbol>
+        <symbol id="icon-student" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3.8 3 8.2 3 12 0v-5m4-2v6"/></symbol>
+        <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-3 3"/></symbol>
+      </svg>
+      @if (currentUser()) {
+      @if (sidebarOpen()) { <button class="sidebar-scrim" type="button" aria-label="Close navigation" (click)="sidebarOpen.set(false)"></button> }
+      <app-school-sidebar [ctx]="self"/>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button class="mobile-menu" type="button" aria-label="Open navigation" (click)="sidebarOpen.set(true)">☰</button>
+          <div class="breadcrumbs"><span>Student</span><i>/</i><b>{{ activeSection() === 'profile' ? 'My profile' : activeMeta().label }}</b></div>
+          <div class="topbar-actions">
+            @if (currentUser()!.role !== 'student') { <label class="search-box"><span>⌕</span><input aria-label="Search students" placeholder="Search students..." (input)="search.set($any($event.target).value)"><kbd>⌘ K</kbd></label> }
+            <button class="theme-toggle" type="button" [attr.aria-label]="darkTheme() ? 'Switch to white theme' : 'Switch to dark theme'" [title]="darkTheme() ? 'Switch to white theme' : 'Switch to dark theme'" (click)="toggleTheme()"><svg class="line-icon"><use [attr.href]="darkTheme() ? '#icon-sun' : '#icon-moon'"></use></svg></button>
+            <div class="notification-wrap">
+              <button class="icon-button notification-trigger" type="button" [attr.aria-label]="unreadNotificationCount() ? 'Notifications, ' + unreadNotificationCount() + ' unread' : 'Notifications'" [attr.aria-expanded]="showNotifications()" (click)="toggleNotifications()"><svg class="line-icon"><use href="#icon-bell"></use></svg>@if (unreadNotificationCount()) { <i></i><span class="notification-count">{{ unreadNotificationCount() }}</span> }</button>
+              @if (showNotifications()) {
+                <section class="notification-panel" role="dialog" aria-label="Notifications">
+                  <div class="notification-panel-heading"><div><b>Notifications</b><small>{{ unreadNotificationCount() ? unreadNotificationCount() + ' unread updates' : 'You’re all caught up' }}</small></div><button type="button" [disabled]="!unreadNotificationCount()" (click)="markAllNotificationsRead()">Mark all read</button></div>
+                  @if (!notifications().length) { <div class="notification-empty"><span>✓</span><b>You’re all caught up</b><small>New school updates will show up here.</small></div> }
+                  @for (notification of notifications(); track notification.id) {
+                    <button class="notification-item" type="button" [class.unread]="!notification.read" (click)="openNotification(notification)"><span class="notification-item-icon">{{ notification.section === 'attendance' ? '✓' : notification.section === 'timetable' ? '▦' : '✳' }}</span><span class="notification-item-copy"><b>{{ notification.title }}</b><small>{{ notification.message }}</small><em>{{ notification.time }}</em></span>@if (!notification.read) { <i></i> }</button>
+                  }
+                </section>
+              }
+            </div>
+            <span class="topbar-divider"></span>
+            <button class="school-switch" type="button" (click)="openProfile()" title="Open profile"><span class="school-avatar">{{ initials(currentUser()!.name) }}</span><span><b>{{ currentUser()!.name }}</b><small>{{ roleLabel(currentUser()!.role) }} · Profile</small></span><span class="chevron">⌄</span></button>
+          </div>
+        </header>
+
+        <main class="main-content">
+          @if (activeSection() === 'profile') {
+            <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR ACCOUNT <span class="term-pill">{{ roleLabel(currentUser()!.role) }} access</span></div><h1>My profile <span class="wave">◎</span></h1><p>Manage your campus identity and account details.</p></div><button class="subtle-button" type="button" (click)="selectSection('overview')">← Back to dashboard</button></div>
+            <app-profile [user]="currentUser()!" (saved)="saveProfile($event)" (back)="selectSection('overview')" (signOut)="signOut()" />
+          } @else if (activeSection() === 'overview' && currentUser()!.role === 'student') {<app-school-student-overview [ctx]="self"/>} @else if (activeSection() === 'overview') {<app-school-staff-overview [ctx]="self"/>} @else {<app-school-records-page [ctx]="self"/>}
+        </main>
+      </div>
+
+      @if (openAddStudent() && canManageStudents()) {
+        <div class="modal-backdrop" (click)="openAddStudent.set(false)">
+          <section class="student-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" (click)="$event.stopPropagation()">
+            <button class="modal-close" type="button" aria-label="Close dialog" (click)="openAddStudent.set(false)">×</button>
+            <span class="modal-mark">＋</span><div class="panel-kicker">STUDENT PORTAL</div><h2 id="modal-title">Add a student</h2><p>Start a student profile for the new enrollee.</p>
+            @if (studentValidationAttempted() && studentFormInvalid()) { <div class="validation-message" role="alert">{{ studentValidationMessage() }}</div> }
+            <label>Student name<input [class.field-invalid]="studentValidationAttempted() && !draftName().trim()" [attr.aria-invalid]="studentValidationAttempted() && !draftName().trim()" [value]="draftName()" (input)="draftName.set($any($event.target).value)" placeholder="e.g. Jordan Lee"></label>
+            <label>Email address<input type="email" [class.field-invalid]="studentValidationAttempted() && !isValidEmail(draftEmail())" [attr.aria-invalid]="studentValidationAttempted() && !isValidEmail(draftEmail())" [value]="draftEmail()" (input)="draftEmail.set($any($event.target).value)" placeholder="student@example.edu"></label>
+            <div class="modal-fields"><label>Grade<select [value]="draftGrade()" (change)="setDraftGrade($any($event.target).value)">@for (grade of gradeOptions(); track grade) { <option [value]="grade">{{ grade }}</option> }</select></label><label>Homeroom<select [value]="draftRoom()" (change)="draftRoom.set($any($event.target).value)">@for (room of studentHomeroomOptions(); track room) { <option [value]="room">{{ room }}</option> }</select></label></div>
+            <div class="modal-actions"><button class="cancel-button" type="button" (click)="openAddStudent.set(false)">Cancel</button><button class="primary-button" type="button" (click)="addStudent()">Create profile <span>→</span></button></div>
+          </section>
+        </div>
+      }
+      @if (openMessageEditor() && currentUser()?.role !== 'student') {
+        <div class="modal-backdrop" (click)="openMessageEditor.set(false)"><section class="student-modal" role="dialog" aria-modal="true" aria-labelledby="message-modal-title" (click)="$event.stopPropagation()"><button class="modal-close" type="button" aria-label="Close dialog" (click)="openMessageEditor.set(false)">×</button><span class="modal-mark">✉</span><div class="panel-kicker">CAMPUS BULLETIN</div><h2 id="message-modal-title">New school message</h2><p>Share an update with your school community.</p><label>Subject<input [value]="messageTitle()" (input)="messageTitle.set($any($event.target).value)" placeholder="e.g. Friday schedule update"></label><label>Message<textarea [value]="messageBody()" (input)="messageBody.set($any($event.target).value)" rows="4" placeholder="Write an update for the school community"></textarea></label><div class="modal-actions"><button class="cancel-button" type="button" (click)="openMessageEditor.set(false)">Cancel</button><button class="primary-button" type="button" (click)="publishMessage()">Publish <span>→</span></button></div></section></div>
+      }
+      @if (openRecordEditor() && canManageStudents()) {
+        <div class="modal-backdrop" (click)="openRecordEditor.set(false)"><section class="student-modal" role="dialog" aria-modal="true" aria-labelledby="record-modal-title" (click)="$event.stopPropagation()"><button class="modal-close" type="button" aria-label="Close dialog" (click)="openRecordEditor.set(false)">×</button><span class="modal-mark">✎</span><div class="panel-kicker">SCHOOL MANAGEMENT</div><h2 id="record-modal-title">{{ recordEditorId() === null ? 'Add ' : 'Edit ' }}{{ recordEditorSection() === 'teachers' ? 'teacher' : recordEditorSection() === 'classes' ? 'class' : 'lesson' }}</h2><p>Enter the details and save this school record.</p>@if (recordValidationAttempted() && recordFormInvalid()) { <div class="validation-message" role="alert">{{ recordNameLabel() }} and all required selections are needed to continue.</div> }@if (recordEditorSection() !== 'timetable') { <label>{{ recordNameLabel() }}<input [class.field-invalid]="recordValidationAttempted() && !recordName().trim()" [attr.aria-invalid]="recordValidationAttempted() && !recordName().trim()" [value]="recordName()" (input)="recordName.set($any($event.target).value)" placeholder="Enter a name"></label> }
+          @if (recordEditorSection() === 'teachers') { <div class="modal-fields"><label>Subject or role<select [value]="recordPrimary()" (change)="recordPrimary.set($any($event.target).value)">@for (subject of subjectOptions(); track subject) { <option [value]="subject">{{ subject }}</option> }</select></label><label>Department<select [value]="recordSecondary()" (change)="recordSecondary.set($any($event.target).value)">@for (department of departmentOptions(); track department) { <option [value]="department">{{ department }}</option> }</select></label></div> }
+          @if (recordEditorSection() === 'classes') { <div class="modal-fields"><label>Grade level<select [value]="recordPrimary()" (change)="setRecordGrade($any($event.target).value)">@for (grade of gradeOptions(); track grade) { <option [value]="grade">{{ grade }}</option> }</select></label><label>Teacher<select [value]="recordSecondary()" (change)="recordSecondary.set($any($event.target).value)">@for (teacher of teacherOptions(); track teacher) { <option [value]="teacher">{{ teacherOptionLabel(teacher) }}</option> }</select></label></div><label>Room<select [value]="recordTertiary()" (change)="recordTertiary.set($any($event.target).value)">@for (room of roomOptions(); track room) { <option [value]="room">{{ room }}</option> }</select></label> }
+          @if (recordEditorSection() === 'timetable') { <div class="modal-fields"><label>Subject<select [value]="recordName()" (change)="setLessonSubject($any($event.target).value)">@for (subject of subjectOptions(); track subject) { <option [value]="subject">{{ subject }}</option> }</select></label><label>Grade level<select [value]="recordPrimary()" (change)="setRecordGrade($any($event.target).value)">@for (grade of gradeOptions(); track grade) { <option [value]="grade">{{ grade }}</option> }</select></label></div><div class="modal-fields"><label>Room<select [value]="recordSecondary()" (change)="recordSecondary.set($any($event.target).value)">@for (room of roomOptions(); track room) { <option [value]="room">{{ room }}</option> }</select></label><label>Teacher<select [value]="recordTeacher()" (change)="recordTeacher.set($any($event.target).value)">@for (teacher of teacherOptions(); track teacher) { <option [value]="teacher">{{ teacherOptionLabel(teacher) }}</option> }</select></label></div><label>Start time<input type="time" [value]="recordTertiary()" (input)="recordTertiary.set($any($event.target).value)"></label> }
+          <div class="modal-actions"><button class="cancel-button" type="button" (click)="openRecordEditor.set(false)">Cancel</button><button class="primary-button" type="button" (click)="saveDirectoryRecord()">Save <span>→</span></button></div></section></div>
+      }
+      @if (recordToDelete()) {
+        <div class="modal-backdrop" (click)="recordToDelete.set(null)"><section class="student-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-record-title" (click)="$event.stopPropagation()"><span class="modal-mark">!</span><div class="panel-kicker">CONFIRM ACTION</div><h2 id="delete-record-title">Delete {{ recordToDelete()!.name }}?</h2><p>This record will be removed from the saved demo data.</p><div class="modal-actions"><button class="cancel-button" type="button" (click)="recordToDelete.set(null)">Keep record</button><button class="primary-button delete-confirm-button" type="button" (click)="confirmDeleteDirectoryRow()">Delete record</button></div></section></div>
+      }
+      @if (openCalendarEditor() && canManageStudents()) {
+        <div class="modal-backdrop" (click)="openCalendarEditor.set(false)">
+          <section class="student-modal calendar-event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" (click)="$event.stopPropagation()">
+            <button class="modal-close" type="button" aria-label="Close dialog" (click)="openCalendarEditor.set(false)">×</button>
+            <span class="modal-mark">▦</span><div class="panel-kicker">SCHOOL CALENDAR</div><h2 id="event-modal-title">{{ editingCalendarEventId() ? 'Edit event' : 'Add an event' }}</h2><p>Add a campus date and keep everyone on the same schedule.</p>
+            <label>Event title<input [value]="eventTitle()" (input)="eventTitle.set($any($event.target).value)" placeholder="e.g. Parent teacher meeting"></label>
+            <div class="modal-fields"><label>Date<input type="date" [value]="eventDate()" (input)="eventDate.set($any($event.target).value)"></label><label>Category<select [value]="eventCategory()" (change)="eventCategory.set($any($event.target).value)"><option>Academic</option><option>Campus</option><option>Meeting</option><option>Other</option></select></label></div>
+            <div class="modal-fields"><label>Start time<input type="time" [value]="eventStartTime()" (input)="eventStartTime.set($any($event.target).value)"></label><label>End time<input type="time" [value]="eventEndTime()" (input)="eventEndTime.set($any($event.target).value)"></label></div>
+            <label>Location<select [value]="eventLocation()" (change)="eventLocation.set($any($event.target).value)"><option value="">Choose a location</option>@for (location of locationOptions(); track location) { <option [value]="location">{{ location }}</option> }</select></label>
+            <div class="modal-actions">@if (editingCalendarEventId()) { <button class="cancel-button delete-event-button" type="button" (click)="deleteCalendarEvent()">Delete</button> }<button class="cancel-button" type="button" (click)="openCalendarEditor.set(false)">Cancel</button><button class="primary-button" type="button" (click)="saveCalendarEvent()">Save event <span>→</span></button></div>
+          </section>
+        </div>
+      }
+      @if (toast()) { <div class="toast-message" role="status">{{ toast() }}</div> }
+      } @else {
+        <main class="auth-shell">
+          <section class="auth-card">
+            <div class="auth-brand"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span><b>Student</b><small>SCHOOL MANAGEMENT</small></span></div>
+            <div class="panel-kicker">WELCOME BACK</div><h1>Sign in to your school</h1><p class="auth-intro">Use a demo account to continue with the matching role.</p>
+            @if (authError()) { <div class="auth-error" role="alert">{{ authError() }}</div> }
+            <form class="auth-form" (submit)="$event.preventDefault(); signIn()">
+              <label>Email address<input type="email" autocomplete="username" [value]="loginEmail()" (input)="loginEmail.set($any($event.target).value)" placeholder="name@school.demo" required></label>
+              <label>Password<input type="password" autocomplete="current-password" [value]="loginPassword()" (input)="loginPassword.set($any($event.target).value)" placeholder="Enter your password" required></label>
+              <button class="primary-button auth-submit" type="submit">Sign in</button>
+            </form>
+            <div class="demo-title">DEMO ACCOUNTS</div>
+            <div class="demo-accounts">
+              <button type="button" (click)="quickSignIn('admin')"><svg class="line-icon"><use href="#icon-shield"></use></svg><b>Admin</b><span>admin@school.demo</span><small>admin123</small></button>
+              <button type="button" (click)="quickSignIn('moderator')"><svg class="line-icon"><use href="#icon-key"></use></svg><b>Teacher</b><span>moderator@school.demo</span><small>mod123</small></button>
+              <button type="button" (click)="quickSignIn('student')"><svg class="line-icon"><use href="#icon-student"></use></svg><b>Student</b><span>student@school.demo</span><small>student123</small></button>
+            </div>
+            <p class="auth-note">Demo-only authentication. A production app must validate roles on its server.</p>
+          </section>
+        </main>
+      }
+    </div>
+  
